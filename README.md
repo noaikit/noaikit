@@ -114,4 +114,4 @@ Targets are macOS and Linux on arm64 and amd64, plus Windows on amd64. Each arch
 
 Pushing a tag matching `v*` (for example, `v0.1.0`) to `noaikit/noaikit` runs [the release workflow](.github/workflows/release.yml). It publishes the CLI archives and `checksums.txt` to GitHub Releases and updates `Casks/noaikit.rb` in `noaikit/homebrew-tap`. Desktop builds are separate.
 
-Before tagging, initialize the tap repository and set the `HOMEBREW_TAP_GITHUB_TOKEN` Actions secret in `noaikit/noaikit` to a token with Contents read and write access to the tap. The workflow uses the built-in `GITHUB_TOKEN` for the main repository.
+Before tagging, initialize the tap repository and set the `HOMEBREW_TAP_TOKEN` Actions secret in `noaikit/noaikit` to a token with Contents read and write access to the tap. The workflow uses the built-in `GITHUB_TOKEN` for the main repository.

@@ -1,0 +1,27 @@
+version: 2
+project_name: vaultlock
+builds:
+  - id: cli
+    main: ./cmd/vaultlock
+    binary: vaultlock
+    env: [CGO_ENABLED=0]
+    goos: [darwin, windows, linux]
+    goarch: [amd64, arm64]
+    ignore:
+      - goos: windows
+        goarch: arm64
+    flags: [-trimpath]
+    ldflags: ["-s -w"]
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - README.md
+      - installers/*
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+release:
+  disable: true

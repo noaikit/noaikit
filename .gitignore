@@ -1,0 +1,27 @@
+# Local toolchains, test fixtures and generated deliverables
+/.build/
+/bin/
+/dist/
+/output/
+*.app/
+*.exe
+*.test
+*.prof
+coverage.out
+__pycache__/
+*.pyc
+
+# Local credentials and vault data
+.env
+.env.*
+!.env.example
+.vaultlock
+.vaultlock.*
+*.vlock
+*.vlock.tmp
+*.vlocktmp
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db

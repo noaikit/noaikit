@@ -1,0 +1,57 @@
+:root{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172e29;background:#f9fbfa;--green:#10664f;--muted:#596e68;--line:#dce6e2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+header,.actions,.brand,.row,h2{display:flex;align-items:center;gap:10px}
+header{padding:20px 26px;justify-content:space-between;border-bottom:1px solid var(--line);background:white}
+.brand{font-size:21px;letter-spacing:-.8px;font-weight:700}
+.brand svg,b{color:var(--green)}
+small{color:var(--green);font-weight:600;background:#e6f5ef;border-radius:25px;padding:5px 11px}
+small:before{content:"";display:inline-block;background:#208569;border-radius:100%;width:7px;height:7px;margin-right:6px}
+main{padding:23px 25px;flex:1}
+button,input,select{font:inherit;border:1px solid #cfdbd6;background:white;color:inherit;border-radius:9px;padding:9px 14px}
+button{cursor:pointer;font-weight:550;transition:background .14s}
+button:hover,button.selected{background:#e0f1ea}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus,select:focus{outline:3px solid #a7dfca;outline-offset:1px}
+.primary{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{background:#0b503d}
+#drop{border:1.5px dashed #91c5b2;background:#eef8f4;width:100%;padding:24px 10px 27px;display:grid;justify-items:center;border-radius:17px;gap:3px;color:var(--muted);font-weight:400}
+#drop>*{pointer-events:none}
+#drop:hover,#drop.file-drop-target-active{background:#dff3eb;border-color:#288662}
+#drop strong{margin-top:8px;font-size:18px;letter-spacing:-.35px;color:#18392f}
+h2{font-size:17px;letter-spacing:-.3px;margin:26px 0 13px}
+output{background:#e8efec;font-size:12px;border-radius:6px;padding:1px 7px}
+p{color:var(--muted);overflow-wrap:anywhere}
+#empty{text-align:center;padding:38px 0}
+footer{padding:16px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+footer span{padding:0 7px}
+.row{border:1px solid var(--line);padding:13px;background:white;border-radius:13px;margin-bottom:9px;gap:7px}
+.row div{flex:1;min-width:0}
+.row strong,.row span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row span{font-size:12px;color:var(--muted);margin-top:2px}
+.row .status{font-weight:600;color:var(--green)}
+.row .warn,#notice,#error{color:#a54024}
+.row button{padding:7px 10px;font-size:13px}
+.row .remove{border:0;font-size:17px;color:var(--muted)}
+dialog{width:min(425px,94vw);border:none;padding:24px;border-radius:18px;box-shadow:0 16px 60px #00271e26;color:inherit}
+dialog::backdrop{background:#102b2669;backdrop-filter:blur(4px)}
+dialog h2{margin:0;font-size:20px;flex:1}
+label{display:block;font-weight:550;font-size:13px;margin:16px 0}
+input,select,progress{display:block;width:100%;margin-top:6px;accent-color:var(--green)}
+.actions{justify-content:flex-end;flex-wrap:wrap}
+code{display:block;user-select:text;font:600 15px/1.9 monospace;letter-spacing:.5px;padding:14px;margin:18px 0;color:#135541;background:#edf7f3;border-radius:10px}
+#browser{width:95vw}
+.split{display:grid;grid-template-columns:35% 65%;height:55vh;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+nav,section{padding:8px;overflow:auto}
+nav{background:#f4f8f6}
+nav button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;border:0;background:none;font-size:13px;padding:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;margin:7px}
+img{width:100%;object-fit:contain}
+[hidden]{display:none!important}
+.clear-option{display:flex;align-items:center;gap:8px;margin:0}
+.clear-option input{flex:none;width:16px;height:16px;margin:0}
+.copy-help{margin:5px 0 17px 24px;font-size:12px}
+#printWarning{padding:12px;margin:0 0 16px;border-radius:9px;background:#fff2dc}
+#printWarning p{margin:0 0 10px;color:#743a10;font-size:13px}
+#copyStatus:empty{display:none}
+@media print{body>*:not(#recovery),.clear-option,.copy-help,#printWarning,#recovery .actions,#copyStatus{display:none}#recovery{width:100%;position:static;box-shadow:none}dialog::backdrop{background:white}}

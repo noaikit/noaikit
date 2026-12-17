@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VaultLock</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg width="32" height="34" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path fill="currentColor" d="M16 1 30 6v10c0 8-7 14-14 17C8 29 2 24 2 16V6z"/><path d="M12 16v-3a4 4 0 1 1 8 0v3" stroke="white" stroke-width="2"/><rect fill="white" x="10" y="15" width="12" height="8" rx="2"/></svg>VaultLock</div><small>Local only</small></header>
+<main>
+<button id="drop" data-file-drop-target>
+<svg width="108" height="84" viewBox="0 0 108 84" fill="none" aria-hidden="true">
+<ellipse cx="52" cy="76" rx="41" ry="4" fill="#bdded3"/>
+<path d="M10 24q0-6 6-6h26l8 8h39q6 0 6 6v35q0 6-6 6H16q-6 0-6-6z" fill="#208569"/>
+<rect x="24" y="12" width="57" height="46" rx="5" transform="rotate(-8 24 12)" fill="#fff" stroke="#9cc8b9"/>
+<path d="m36 23 32-4m-31 11 23-3" stroke="#a2d7c7" stroke-width="3" stroke-linecap="round"/>
+<path d="M14 39q0-5 6-5h75q5 0 4 6l-6 28q-1 5-6 5H20z" fill="#4ab79a"/>
+<rect x="70" y="49" width="29" height="24" rx="6" fill="#153e36"/>
+<path d="M77 49v-4a7.5 7.5 0 1 1 15 0v4" stroke="#153e36" stroke-width="4"/>
+<path d="M85 59v5" stroke="white" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<strong>Drop a folder here</strong><span>or <b>choose a folder</b> to lock or unlock</span>
+</button>
+<h2>Active vaults <output id="count">0</output></h2>
+<div id="rows"></div>
+<p id="empty">Folders you open in this session will appear here.</p>
+<p id="notice" role="status"></p>
+</main>
+<footer>VLK2 <span>·</span> XChaCha20-Poly1305 <span>·</span> Argon2id</footer>
+<dialog id="auth">
+<form id="credentials" autocomplete="off">
+<h2 id="action"></h2><p id="target"></p>
+<label>Passphrase<input required type="password" id="pw" autocomplete="off"></label>
+<label id="again">Confirm passphrase<input type="password" id="confirm" autocomplete="off"></label>
+<label id="timer">Automatically relock<select id="duration"><option value="">Off</option><option value="1m">In 1 minute</option><option selected value="15m">In 15 minutes</option><option value="1h">In 1 hour</option></select></label>
+<progress hidden></progress>
+<p role="alert" id="error"></p>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="submit"></button></div>
+</form>
+</dialog>
+<dialog id="recovery">
+<h2>Save your recovery key</h2>
+<p>This key unlocks your folder if you lose the passphrase. Keep it offline. You’ll only see it once.</p>
+<code id="key"></code>
+<label class="clear-option"><input id="autoClear" type="checkbox" checked>Clear this key from the clipboard after 30 seconds</label>
+<p class="copy-help">Clipboard history and synced devices may keep copies.</p>
+<div id="printWarning" hidden>
+<p role="alert"><strong>Anyone with this key can unlock your folder.</strong> Printers and saved PDFs may keep a readable copy. Use a trusted printer or secure offline storage.</p>
+<div class="actions"><button id="cancelPrint">Cancel</button><button id="confirmPrint" aria-describedby="printWarning">Open print dialog</button></div>
+</div>
+<div class="actions"><button id="copy">Copy</button><button id="print" aria-controls="printWarning" aria-expanded="false">Print / Save</button><button class="primary" id="saved">I’ve saved it</button></div>
+<p id="copyStatus" role="status"></p>
+</dialog>
+<dialog id="browser">
+<div class="actions"><h2>Private preview</h2><button id="close">Close</button></div>
+<p>Files stay encrypted on disk. Preview closes after five minutes.</p>
+<div class="split"><nav id="files"></nav><section><pre id="text"></pre><img hidden id="image" alt="Selected file preview"></section></div>
+</dialog>
+</body>
+</html>

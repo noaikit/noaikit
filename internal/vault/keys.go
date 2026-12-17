@@ -82,11 +82,11 @@ func readMeta(path string) (*VaultMeta, error) {
 		return nil, ErrFormat
 	}
 	if err != nil {
-		return nil, errors.New("folder is not locked (.vaultlock not found)")
+		return nil, errors.New("folder is not locked (.noaikit not found)")
 	}
 	var meta VaultMeta
 	if err := json.Unmarshal(raw, &meta); err != nil {
-		return nil, fmt.Errorf("invalid .vaultlock file: %w", err)
+		return nil, fmt.Errorf("invalid .noaikit file: %w", err)
 	}
 	if meta.Version != 2 {
 		return nil, fmt.Errorf("unsupported vault version: %d", meta.Version)
@@ -191,7 +191,7 @@ func (v *Vault) Passwd(password []byte) error {
 	return nil
 }
 
-// A crash before the very first metadata rename leaves no final .vaultlock.
+// A crash before the very first metadata rename leaves no final .noaikit.
 // Only a successful authentication can promote this temporary file, and
 // read-only operations must never change it.
 func (v *Vault) promoteMeta() error {

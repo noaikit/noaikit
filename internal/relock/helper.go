@@ -11,10 +11,10 @@ import (
 	"path/filepath"
 	"time"
 
-	"vaultlock/internal/vault"
+	"github.com/noaikit/noaikit/internal/vault"
 )
 
-const action = "__vaultlock_timer"
+const action = "__noaikit_timer"
 const limit = 64 * 1024
 
 func Start(root string, password []byte, ttl time.Duration) error {

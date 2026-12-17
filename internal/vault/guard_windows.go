@@ -15,7 +15,7 @@ func guard(path string) (*os.File, error) {
 	if err != nil {
 		return nil, err
 	}
-	dir := filepath.Join(cache, "VaultLock", "locks")
+	dir := filepath.Join(cache, "NoAIKit", "locks")
 	if err = os.MkdirAll(dir, 0700); err != nil {
 		return nil, err
 	}

@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"vaultlock/internal/relock"
-	"vaultlock/internal/vault"
+	"github.com/noaikit/noaikit/internal/relock"
+	"github.com/noaikit/noaikit/internal/vault"
 )
 
 type Service struct {

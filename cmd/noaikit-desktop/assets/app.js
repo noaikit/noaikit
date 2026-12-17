@@ -200,7 +200,7 @@ $("copy").onclick = async () => {
     const copied = await native("Copy", $("key").textContent, autoClear);
     showClipboardStatus = copied && autoClear;
     $("copyStatus").textContent = !copied ? "Clipboard unavailable." : autoClear
-      ? "Copied. VaultLock will clear this key in 30 seconds."
+      ? "Copied. NoAIKit will clear this key in 30 seconds."
       : "Copied. Auto-clear is off. Clear the clipboard manually.";
   } catch {
     $("copyStatus").textContent = "Clipboard unavailable.";

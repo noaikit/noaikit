@@ -36,7 +36,7 @@ func read(t *testing.T, path string) []byte {
 }
 func blobs(t *testing.T, root string) []string {
 	t.Helper()
-	b, err := filepath.Glob(filepath.Join(root, "*.vlock"))
+	b, err := filepath.Glob(filepath.Join(root, "*.nklock"))
 	must(t, err)
 	return b
 }
@@ -131,7 +131,7 @@ func TestRoundTrip(t *testing.T) {
 	sizes := []int{}
 	for _, path := range blobs(t, root) {
 		b := read(t, path)
-		if string(b[:4]) != "VLK2" || len(filepath.Base(path)) != 38 {
+		if string(b[:4]) != "VLK2" || len(filepath.Base(path)) != 32+len(".nklock") {
 			t.Fatal("blob naming")
 		}
 		off := 24 + int(binary.BigEndian.Uint32(b[20:24]))
@@ -271,7 +271,7 @@ func TestInterruptedWrites(t *testing.T) {
 	root, pw, _ := sample(t)
 	path := blobs(t, root)[0]
 	must(t, os.Rename(path, path+".tmp"))
-	write(t, filepath.Join(root, "sample.vlocktmp"), []byte("test"))
+	write(t, filepath.Join(root, "sample.nklocktmp"), []byte("test"))
 	write(t, filepath.Join(root, metaFile+".tmp"), read(t, filepath.Join(root, metaFile)))
 	v := open(t, root, pw, false)
 	must(t, v.Unlock(nil))
@@ -282,7 +282,7 @@ func TestInterruptedWrites(t *testing.T) {
 	}
 }
 func TestConflictPreservesBothCopies(t *testing.T) {
-	for _, name := range []string{"sample", "sample.vlocktmp", metaFile + ".tmp"} {
+	for _, name := range []string{"sample", "sample.nklocktmp", metaFile + ".tmp"} {
 		root, pw, _ := sample(t)
 		path := filepath.Join(root, name)
 		write(t, path, []byte("other data"))
@@ -334,7 +334,7 @@ func TestTimer(t *testing.T) {
 func TestOriginalNamedLikeTemp(t *testing.T) {
 	root := t.TempDir()
 	pw := secret(t)
-	content := map[string]string{"sample": "test content", "sample.vlocktmp": "test", "folder.vlocktmp/item": "nested", "folder": "hello"}
+	content := map[string]string{"sample": "test content", "sample.nklocktmp": "test", "folder.nklocktmp/item": "nested", "folder": "hello"}
 	for name, data := range content {
 		write(t, filepath.Join(root, name), []byte(data))
 	}
@@ -393,7 +393,7 @@ func TestSymlinkAndConcurrentOperation(t *testing.T) {
 	}
 	outside := filepath.Join(t.TempDir(), "outside")
 	write(t, outside, []byte("unchanged"))
-	must(t, os.Symlink(outside, filepath.Join(root, "sample.vlocktmp")))
+	must(t, os.Symlink(outside, filepath.Join(root, "sample.nklocktmp")))
 	if !errors.Is(v.Unlock(nil), ErrConflict) || string(read(t, outside)) != "unchanged" {
 		t.Fatal("symlink followed")
 	}
@@ -506,7 +506,7 @@ func TestStagedTimerRecovery(t *testing.T) {
 func TestAmbiguousRestoreSibling(t *testing.T) {
 	root, pw, _ := sample(t)
 	path := filepath.Join(root, "sample")
-	tmp := path + ".vlocktmp"
+	tmp := path + ".nklocktmp"
 	write(t, path, []byte("test content"))
 	write(t, tmp, []byte("test"))
 	v := open(t, root, pw, false)

@@ -15,7 +15,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/wailsapp/wails/v3/pkg/events"
 
-	"vaultlock/internal/relock"
+	"github.com/noaikit/noaikit/internal/relock"
 )
 
 //go:embed assets
@@ -62,7 +62,7 @@ func main() {
 	svc := &Service{}
 	native := &Native{}
 	app := application.New(application.Options{
-		Name:       "VaultLock",
+		Name:       "NoAIKit",
 		Assets:     application.AssetOptions{Handler: application.BundledAssetFileServer(assets), DisableLogging: true},
 		Services:   []application.Service{application.NewService(svc), application.NewService(native)},
 		Mac:        application.MacOptions{ActivationPolicy: application.ActivationPolicyAccessory},
@@ -79,7 +79,7 @@ func main() {
 	svc.progress = func(done, total int) { app.Event.Emit("progress", map[string]int{"done": done, "total": total}) }
 	svc.expired = func() { app.Event.Emit("expired") }
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title: "VaultLock", Width: 590, Height: 650, MinWidth: 480, MinHeight: 530,
+		Title: "NoAIKit", Width: 590, Height: 650, MinWidth: 480, MinHeight: 530,
 		EnableFileDrop: true, DefaultContextMenuDisabled: true, DevToolsEnabled: false,
 	})
 	native.window = win
@@ -99,9 +99,9 @@ func main() {
 		tray.SetIcon(trayIcon())
 	}
 	menu := app.NewMenu()
-	menu.Add("Open VaultLock").OnClick(func(*application.Context) { win.Show(); win.Focus() })
+	menu.Add("Open NoAIKit").OnClick(func(*application.Context) { win.Show(); win.Focus() })
 	menu.AddSeparator()
-	menu.Add("Quit VaultLock").OnClick(func(*application.Context) { app.Quit() })
+	menu.Add("Quit NoAIKit").OnClick(func(*application.Context) { app.Quit() })
 	tray.SetMenu(menu)
 	if err := app.Run(); err != nil {
 		panic(err)

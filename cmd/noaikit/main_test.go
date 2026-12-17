@@ -9,6 +9,9 @@ import (
 )
 
 func TestInvalidArguments(t *testing.T) {
+	if err := run([]string{"--help"}); err != nil || !strings.HasPrefix(usage.Error(), "usage: noaikit ") {
+		t.Fatal("expected NoAIKit help")
+	}
 	for _, args := range [][]string{
 		{}, {"lock"}, {"unknown", "folder"}, {"view", "folder"}, {"verify", "folder", "extra"},
 		{"passwd", "folder", "--invalid"}, {"unlock", "folder", "--ttl"},
@@ -29,7 +32,7 @@ func TestInvalidArguments(t *testing.T) {
 
 func TestAlreadyLockedDoesNotPrompt(t *testing.T) {
 	root := t.TempDir()
-	if err := os.WriteFile(filepath.Join(root, ".vaultlock"), []byte("{}"), 0600); err != nil {
+	if err := os.WriteFile(filepath.Join(root, ".noaikit"), []byte("{}"), 0600); err != nil {
 		t.Fatal(err)
 	}
 	if err := run([]string{"lock", root}); err == nil || !strings.Contains(err.Error(), "already locked") {

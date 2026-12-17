@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-const timerFile = ".vaultlock.ttl"
+const timerFile = metaFile + ".ttl"
 
 type timer struct {
 	Until int64

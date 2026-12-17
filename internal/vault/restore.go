@@ -99,7 +99,7 @@ func (file *restoreFile) check(r *os.Root, a cipher.AEAD, b blob, f *os.File, wr
 		return &Error{"inspect", tmp, err}
 	}
 	// After a crash during blob removal, a real sibling named
-	// name.vlocktmp may no longer have a matching blob. A completed
+	// name.nklocktmp may no longer have a matching blob. A completed
 	// publication leaves a temp only if both names link to the same file.
 	if complete && stale {
 		dst, err := r.Lstat(name)
@@ -262,10 +262,11 @@ func (v *Vault) restoreAll(p Progress, beforeRemove func() error) error {
 	plan := make(map[string]*restoreFile, len(paths))
 	_, err = v.each(func(a cipher.AEAD, b blob, f *os.File) error {
 		name := filepath.FromSlash(b.path)
-		tmp := name + ".vlocktmp"
-		// An original filename can itself end in .vlocktmp or exhaust NAME_MAX.
+		const restoreExt = blobExt + "tmp"
+		tmp := name + restoreExt
+		// An original filename can itself end in .nklocktmp or exhaust NAME_MAX.
 		if outputs[tmp] || len(filepath.Base(tmp)) > 255 {
-			tmp = filepath.Join(filepath.Dir(name), b.name+".vlocktmp")
+			tmp = filepath.Join(filepath.Dir(name), b.name+restoreExt)
 		}
 		if !outputs[name] || outputs[tmp] {
 			return ErrConflict

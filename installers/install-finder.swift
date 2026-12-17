@@ -4,7 +4,7 @@ import Foundation
 // Optional second argument stages both workflows outside ~/Library/Services.
 let args = CommandLine.arguments
 guard (2...3).contains(args.count) else {
-    print("Usage: swift install-finder.swift /absolute/path/to/vaultlock [staging-directory]")
+    print("Usage: swift install-finder.swift /absolute/path/to/noaikit [staging-directory]")
     exit(2)
 }
 let fm = FileManager.default
@@ -24,11 +24,11 @@ func plist(_ value: [String: Any], _ url: URL) throws {
 }
 
 for verb in ["lock", "unlock"] {
-    let title = verb.capitalized + " with VaultLock"
+    let title = "NoAIKit: \(verb.capitalized) Folder"
     let bundle = services.appendingPathComponent(title + ".workflow")
     let contents = bundle.appendingPathComponent("Contents")
     let command = """
-    /usr/bin/osascript - \(quoted) \(verb) "$@" <<'VAULTLOCK'
+    /usr/bin/osascript - \(quoted) \(verb) "$@" <<'NOAIKIT'
     on run argv
       set toolPath to item 1 of argv
       set operationName to item 2 of argv
@@ -40,7 +40,7 @@ for verb in ["lock", "unlock"] {
         end tell
       end repeat
     end run
-    VAULTLOCK
+    NOAIKIT
     """
     let action: [String: Any] = [
         "AMActionVersion": "2.0.3", "AMApplication": ["Automator"],
@@ -70,7 +70,7 @@ for verb in ["lock", "unlock"] {
         "NSRequiredContext": ["NSApplicationIdentifier": "com.apple.finder"]
     ]
     try fm.createDirectory(at: contents, withIntermediateDirectories: true)
-    try plist(["NSServices": [service], "CFBundleIdentifier": "local.vaultlock.\(verb)"],
+    try plist(["NSServices": [service], "CFBundleIdentifier": "com.noaikit.\(verb)"],
               contents.appendingPathComponent("Info.plist"))
     try plist(workflow, contents.appendingPathComponent("document.wflow"))
     print(bundle.path)

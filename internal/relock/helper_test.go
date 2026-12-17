@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"vaultlock/internal/vault"
+	"github.com/noaikit/noaikit/internal/vault"
 )
 
 // Start re-execs the test binary through the same pipe as the real CLI.
@@ -45,6 +45,10 @@ func TestDetachedTimer(t *testing.T) {
 		t.Fatal("restored with wrong passphrase")
 	}
 	check(Start(root, pass, time.Second))
+	for _, name := range []string{".noaikit", ".noaikit.ttl"} {
+		_, err := os.Stat(filepath.Join(root, name))
+		check(err)
+	}
 	state, _, err := vault.Status(root)
 	check(err)
 	if state != "Timed" {

@@ -10,14 +10,15 @@ import (
 	"time"
 
 	"golang.org/x/term"
-	"vaultlock/internal/relock"
-	"vaultlock/internal/vault"
+
+	"github.com/noaikit/noaikit/internal/relock"
+	"github.com/noaikit/noaikit/internal/vault"
 )
 
-var usage = errors.New(`usage: vaultlock lock|recover|list|verify <folder>
-       vaultlock unlock <folder> [--ttl 15m]
-       vaultlock passwd <folder> [--recovery]
-       vaultlock view <folder> <relative-path>`)
+var usage = errors.New(`usage: noaikit lock|recover|list|verify <folder>
+       noaikit unlock <folder> [--ttl 15m]
+       noaikit passwd <folder> [--recovery]
+       noaikit view <folder> <relative-path>`)
 
 func main() {
 	relock.Handle()
@@ -41,6 +42,21 @@ func main() {
 }
 
 func run(args []string) error {
+	if len(args) == 0 {
+		return usage
+	}
+	switch args[0] {
+	case "-h", "--help", "help":
+		fmt.Println(usage)
+		return nil
+	case "lock", "unlock", "list", "view", "verify", "recover", "passwd":
+		return runVault(args)
+	default:
+		return usage
+	}
+}
+
+func runVault(args []string) error {
 	if len(args) < 2 {
 		return usage
 	}

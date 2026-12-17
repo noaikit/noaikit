@@ -1,4 +1,4 @@
-module vaultlock
+module github.com/noaikit/noaikit
 
 go 1.26.0
 

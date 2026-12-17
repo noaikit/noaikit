@@ -1,9 +1,9 @@
 version: 2
-project_name: vaultlock
+project_name: noaikit
 builds:
   - id: cli
-    main: ./cmd/vaultlock
-    binary: vaultlock
+    main: ./cmd/noaikit
+    binary: noaikit
     env: [CGO_ENABLED=0]
     goos: [darwin, windows, linux]
     goarch: [amd64, arm64]
@@ -24,4 +24,19 @@ checksum:
   name_template: checksums.txt
   algorithm: sha256
 release:
-  disable: true
+  github:
+    owner: noaikit
+    name: noaikit
+homebrew_casks:
+  - name: noaikit
+    binaries: [noaikit]
+    homepage: https://noaikit.com
+    description: Local-first folder encryption for the NoAIKit suite
+    caveats: |
+      The NoAIKit macOS CLI is in alpha. It has no Developer ID signature
+      or Apple notarization, so Gatekeeper may block it. You can build
+      from source using the instructions at https://github.com/noaikit/noaikit.
+    repository:
+      owner: noaikit
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"

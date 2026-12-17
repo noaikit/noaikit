@@ -32,7 +32,7 @@ func TestRestoreWithoutHardLinks(t *testing.T) {
 			defer r.Close()
 			must(t, r.Mkdir("nested", 0700))
 			name := filepath.Join("nested", "résumé 1.txt")
-			item := restoreFile{name: name, tmp: name + ".vlocktmp"}
+			item := restoreFile{name: name, tmp: name + ".nklocktmp"}
 			data := bytes.Repeat([]byte("sample"), 18000)
 			stream := func(w io.Writer) error { _, err := w.Write(data); return err }
 			item.plain, err = writeRestore(r, item.tmp, 0640, stream)
@@ -80,7 +80,7 @@ func TestRestorePublishFailures(t *testing.T) {
 	r, err := os.OpenRoot(root)
 	must(t, err)
 	defer r.Close()
-	item := restoreFile{name: "note", tmp: "note.vlocktmp"}
+	item := restoreFile{name: "note", tmp: "note.nklocktmp"}
 	must(t, r.WriteFile(item.tmp, []byte("staged"), 0600))
 	deny := func(*os.Root, string, string) error { return os.ErrPermission }
 	fail := func(w io.Writer) error {

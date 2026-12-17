@@ -1,16 +1,16 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [string]$Cli = (Join-Path $PSScriptRoot '..\vaultlock.exe'),
+    [string]$Cli = (Join-Path $PSScriptRoot '..\noaikit.exe'),
     [switch]$Uninstall
 )
 
 $ErrorActionPreference = 'Stop'
 if (-not $Uninstall) {
     $Cli = (Resolve-Path -LiteralPath $Cli).ProviderPath
-    if (-not (Test-Path -LiteralPath $Cli -PathType Leaf)) { throw 'Choose vaultlock.exe' }
+    if (-not (Test-Path -LiteralPath $Cli -PathType Leaf)) { throw 'Choose noaikit.exe' }
 }
 foreach ($verb in 'Lock', 'Unlock') {
-    $key = "HKCU:\Software\Classes\Directory\shell\VaultLock.$verb"
+    $key = "HKCU:\Software\Classes\Directory\shell\NoAIKit.$verb"
     if ($Uninstall) {
         if ((Test-Path -LiteralPath $key) -and $PSCmdlet.ShouldProcess($key, 'Remove')) {
             Remove-Item -LiteralPath $key -Recurse -Force
@@ -21,7 +21,7 @@ foreach ($verb in 'Lock', 'Unlock') {
     $command = '"{0}" {1} "%1" --pause' -f $Cli, $verb.ToLowerInvariant()
     if ($PSCmdlet.ShouldProcess($key, $command)) {
         New-Item -Path "$key\command" -Force | Out-Null
-        Set-Item -LiteralPath $key -Value "$verb with VaultLock"
+        Set-Item -LiteralPath $key -Value "NoAIKit: $verb Folder"
         Set-ItemProperty -LiteralPath $key -Name Icon -Value ('"{0}",0' -f $Cli)
         Set-Item -LiteralPath "$key\command" -Value $command
     }

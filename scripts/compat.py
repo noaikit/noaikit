@@ -1,4 +1,4 @@
-"""Exercise two real terminal CLIs using disposable, randomly generated credentials."""
+"""Exercise the original VLK2 CLI and NoAIKit with disposable credentials."""
 import os
 from pathlib import Path
 import pty
@@ -9,6 +9,21 @@ import subprocess
 import tempfile
 import time
 import sys
+
+ALPHA = (".vaultlock", ".vlock")
+NOAIKIT = (".noaikit", ".nklock")
+
+
+def rename_fixture(root, source, target):
+    """Translate only filenames in the single-file fixture, never its contents."""
+    meta, ext = source
+    new_meta, new_ext = target
+    blob, = root.glob("*" + ext)
+    assert re.fullmatch("[0-9a-f]{32}", blob.stem)
+    assert blob.read_bytes()[:4] == b"VLK2"
+    assert not (root / new_meta).exists() and not blob.with_suffix(new_ext).exists()
+    blob.rename(blob.with_suffix(new_ext))
+    (root / meta).rename(root / new_meta)
 
 
 def run(binary, args, replies):
@@ -54,13 +69,15 @@ def exercise(old, new):
         path.write_bytes(content)
         pw, nxt = [secrets.token_hex(24).encode() for _ in range(2)]
         rec = key(run(old, ["lock", root], [pw, pw]))
+        rename_fixture(root, ALPHA, NOAIKIT)
         assert run(new, ["list", root], [pw]) == b"secrets/.env\n"
         assert run(new, ["view", root, "secrets/.env"], [pw]) == content
         run(new, ["verify", root], [pw])
         run(new, ["passwd", root, "--recovery"], [rec, nxt, nxt])
+        rename_fixture(root, NOAIKIT, ALPHA)
         run(old, ["unlock", root], [nxt])
         assert path.read_bytes() == content
-        print("Original lock → new list, view, verify, recovery rotation → original unlock passed")
+        print("Original lock → NoAIKit list, view, verify, recovery rotation → original unlock passed")
         rec = key(run(new, ["lock", root], [pw, pw]))
         run(new, ["passwd", root], [pw, nxt, nxt])
         run(new, ["unlock", root, "--ttl", "1s"], [nxt])
@@ -71,17 +88,19 @@ def exercise(old, new):
                 break
             time.sleep(0.1)
         assert not path.exists(), "automatic relock failed"
+        rename_fixture(root, NOAIKIT, ALPHA)
         run(old, ["verify", root], [nxt])
         run(old, ["recover", root], [rec])
         assert path.read_bytes() == b"modified"
-        print("New lock, rotation, detached relock → original verify and recovery passed")
+        print("NoAIKit lock, rotation, detached relock → original verify and recovery passed")
         rec = key(run(old, ["lock", root], [pw, pw]))
+        rename_fixture(root, ALPHA, NOAIKIT)
         run(new, ["recover", root], [rec])
         assert path.read_bytes() == b"modified"
         run(new, ["lock", root], [pw, pw])
         run(new, ["unlock", root], [pw])
         assert path.read_bytes() == b"modified"
-        print("New recovery and ordinary unlock passed")
+        print("NoAIKit recovery and ordinary unlock passed")
 
 
 if __name__ == "__main__":

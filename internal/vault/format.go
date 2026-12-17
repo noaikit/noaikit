@@ -19,8 +19,8 @@ import (
 )
 
 const (
-	metaFile      = ".vaultlock"
-	blobExt       = ".vlock"
+	metaFile      = ".noaikit"
+	blobExt       = ".nklock"
 	blobMagic     = "VLK2"
 	chunkSize     = 64 * 1024 // 64 KiB streaming chunks
 	maxHeaderSize = 64 * 1024 // 64 KiB max encrypted header

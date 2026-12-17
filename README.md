@@ -6,12 +6,26 @@
 
 ## Install the CLI
 
-Download the archive for your platform from [GitHub Releases](https://github.com/noaikit/noaikit/releases), check its SHA-256 digest against `checksums.txt`, then extract it. On macOS you can also use Homebrew once the first cask is published.
+Download the archive for your platform from [GitHub Releases](https://github.com/noaikit/noaikit/releases), check its SHA-256 digest against `checksums.txt`, then extract it. On Windows amd64, the [site's PowerShell tab](site/index.html) also provides a download with the v0.1.0 ZIP digest pinned.
+
+On macOS you can use Homebrew.
 
 ```sh
 brew install --cask noaikit/tap/noaikit
 noaikit --help
 ```
+
+On macOS and Linux, review [scripts/install.sh](scripts/install.sh) and run it with `sh scripts/install.sh` from this checkout. Once the site is deployed, the same script is available at `https://noaikit.com/install.sh`.
+
+```sh
+curl -q -fsSL --proto '=https' https://noaikit.com/install.sh -o install.sh
+less install.sh
+sh install.sh
+```
+
+The installer selects the latest release by default. Use `NOAIKIT_VERSION=v0.1.0 sh install.sh` to pin a release. It requires curl, tar and either sha256sum or shasum. The SHA-256 check detects a damaged or mismatched download. Both the archive and manifest rely on the same GitHub release account.
+
+Regular users install to `$HOME/.local/bin` without sudo. Add it to your PATH if needed. Root installs to `/usr/local/bin`. Set `NOAIKIT_INSTALL_DIR` to an absolute path to override the destination.
 
 The macOS alpha has no Developer ID signature or Apple notarization. Gatekeeper may block the downloaded binary. The cask leaves quarantine settings intact. You can also build locally.
 
@@ -34,6 +48,11 @@ go build ./...
 ```
 
 The Go suite exercises chunk boundaries, nested paths, permissions, wrong credentials, rotation, recovery, read-only operations, corruption, concurrent operations, interrupted writes and timers. A separate process test starts the real timer helper, edits a file, and verifies the relocked content. The desktop service tests run on macOS and Windows or with the desktop build tag. On Unix, run `python3 scripts/compat.py /path/to/original-cli bin/noaikit` to check both directions against the original single-file CLI or the v0.1.0-alpha CLI. The test renames only the metadata and blob files between runs. It uses temporary folders, random credentials and a pseudo-terminal.
+
+### Native smoke tests
+
+- On macOS, place the installed CLI on PATH and run `scripts/smoke-macos.sh` with Swift and Python 3 available. It uses temporary credentials, checks the timed relock and recovery, and stages both Finder workflows outside your Services folder.
+- On Windows with WebView2, build the CLI and [desktop](#desktop) in separate directories. Run `.\scripts\smoke-windows.ps1 -Cli .\bin\noaikit.exe -Desktop .\bin\desktop\NoAIKit.exe` in an interactive terminal. Follow the prompts to unlock the disposable folder in the desktop app. Explorer registration uses `-WhatIf` by default. Add `-TestRegistration` on a clean test account to install, inspect and remove both verbs. The test refuses to replace existing registrations.
 
 ## CLI
 
@@ -110,8 +129,22 @@ goreleaser release --snapshot --clean
 (cd dist && shasum -a 256 -c checksums.txt)
 ```
 
-Targets are macOS and Linux on arm64 and amd64, plus Windows on amd64. Each archive includes the CLI, this guide and the installer scripts.
+Targets are macOS and Linux on arm64 and amd64, plus Windows on amd64. Each archive includes the CLI, this guide, the [MIT license](LICENSE), the [security policy](SECURITY.md) and the file manager installers. Report vulnerabilities privately to security@noaikit.com.
 
 Pushing a tag matching `v*` (for example, `v0.1.0`) to `noaikit/noaikit` runs [the release workflow](.github/workflows/release.yml). It publishes the CLI archives and `checksums.txt` to GitHub Releases and updates `Casks/noaikit.rb` in `noaikit/homebrew-tap`. Desktop builds are separate.
 
-Before tagging, initialize the tap repository and set the `HOMEBREW_TAP_TOKEN` Actions secret in `noaikit/noaikit` to a token with Contents read and write access to the tap. The workflow uses the built-in `GITHUB_TOKEN` for the main repository.
+The `HOMEBREW_TAP_TOKEN` Actions secret in `noaikit/noaikit` needs Contents read and write access to the tap. The workflow uses the built-in `GITHUB_TOKEN` for the main repository.
+
+### Static site
+
+The tracked `site/` directory is separate from CLI archives. Keep its installer identical to `scripts/install.sh`. When changing the inline script, update the SHA-256 hash in the page's Content Security Policy. Check the Windows ZIP digest and all download links against the published release before updating them.
+
+After committing site changes, package the files at the archive root. Run this after any GoReleaser command that cleans `dist/`.
+
+```sh
+cmp scripts/install.sh site/install.sh
+mkdir -p dist
+git -c tar.umask=0022 archive --format=tar.gz -o dist/noaikit-site.tar.gz HEAD:site
+```
+
+Extract into the HTTPS document root. Serve `/install.sh` as a static file and allow `/.well-known/security.txt` through any hidden-file rules.

@@ -19,6 +19,8 @@ archives:
         formats: [zip]
     files:
       - README.md
+      - LICENSE
+      - SECURITY.md
       - installers/*
 checksum:
   name_template: checksums.txt
